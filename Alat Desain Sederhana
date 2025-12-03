@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Validasi Sederhana</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="container">
+        <h1>Demo Validasi ✨</h1>
+        <p id="pesan">Masukkan teks di bawah ini dan klik tombol.</p>
+        <input type="text" id="user-input" placeholder="Teks wajib diisi...">
+        <button id="tombol-aksi">Cek Validasi</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #2c3e50; 
+    color: #ecf0f1; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+#container {
+    background: #34495e; 
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    text-align: center;
+    width: 300px;
+}
+h1 {
+    color: #3498db; 
+    margin-bottom: 20px;
+}
+#pesan {
+    margin-bottom: 15px;
+    font-style: italic;
+    min-height: 20px;
+}
+#user-input {
+    width: 90%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    border: 1px solid #7f8c8d;
+    background: #ecf0f1;
+    color: #333;
+}
+#tombol-aksi {
+    padding: 10px 20px;
+    background-color: #e67e22; 
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+#tombol-aksi:hover {
+    background-color: #d35400;
+}document.getElementById('tombol-aksi').addEventListener('click', function() {
+    let inputField = document.getElementById('user-input');
+    let pesanElement = document.getElementById('pesan');
+
+    // VALIDASI: Cek apakah input kosong setelah menghapus spasi (trim)
+    if (inputField.value.trim() === '') {
+        // Aksi jika GAGAL (input kosong)
+        pesanElement.innerText = '🚫 ERROR: Input tidak boleh kosong! 🚫';
+        pesanElement.style.color = 'red';
+        alert('Tolong isi kolom input!');
+        
+    } else {
+        // Aksi jika BERHASIL (input terisi)
+        pesanElement.innerText = '✅ Validasi berhasil! Teks Anda: "' + inputField.value + '"';
+        pesanElement.style.color = 'green';
+        alert('Data valid dan aksi JS berhasil!');
+        
+        // Kosongkan input setelah berhasil
+        inputField.value = '';
+    }
+});
